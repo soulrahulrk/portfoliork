@@ -15,9 +15,16 @@ export default function ResumePage() {
         <p className="site-kicker">Résumé</p>
         <h1>{profile.name}</h1>
         <p>{profile.role} · {profile.location}</p>
+        <p>{profile.currentPosition}</p>
+        <p>
+          <a className="text-link" href={profile.phone.href}>{profile.phone.label}</a>
+          {" · "}
+          <a className="text-link" href={"mailto:" + profile.email}>{profile.email}</a>
+        </p>
         <div className="action-row">
           <a className="text-link" href={profile.linkedin}>LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a className="text-link" href={profile.github}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a className="text-link" href={profile.leetcode}>LeetCode <ArrowUpRight size={15} aria-hidden="true" /></a>
           <PrintButton />
         </div>
       </header>
@@ -32,11 +39,11 @@ export default function ResumePage() {
         ))}
       </section>
       <section className="resume-section">
-        <h2>Selected projects</h2>
+        <h2>Top AI projects</h2>
         {projects.slice(0, 3).map((project) => (
           <div className="resume-entry" key={project.id}>
             <h3><Link href={`/projects/${project.id}`}>{project.title}</Link></h3>
-            <p>{project.shortDescription}</p>
+            <p>{project.shortDescription} <a className="text-link" href={project.githubUrl}>Source code</a></p>
           </div>
         ))}
       </section>
@@ -47,7 +54,7 @@ export default function ResumePage() {
       <section className="resume-section">
         <h2>Education</h2>
         <p><strong>{profile.education}</strong></p>
-        <p>{profile.degree}</p>
+        <p>{profile.degree} · {profile.educationPeriod}</p>
       </section>
     </article>
   );

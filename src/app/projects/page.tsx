@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProjectCard } from "@/components/projects/project-card";
 import { projects } from "@/lib/data/projects";
 
-export const metadata: Metadata = { title: "Projects | Rahul Kadyan", description: "Six projects in applied AI, predictive modeling, decision support, and full-stack development." };
+export const metadata: Metadata = { title: "Projects | Rahul Kadyan", description: "Eight projects in applied AI, predictive modeling, decision support, and full-stack development." };
 
 export default function ProjectsPage() {
   return (

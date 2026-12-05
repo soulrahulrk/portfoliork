@@ -9,27 +9,36 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    id: "grades-global",
-    company: "Grades Global",
-    role: "Data Science Intern",
-    duration: "Jul–Aug 2024",
-    description: "Built forecasting models and data pipelines, and turned the results into Power BI dashboards for business reporting.",
+    id: "civicminds",
+    company: "CivicMinds",
+    role: "Business Research Associate",
+    duration: "Oct 2026–Present",
+    description: "Build LLM applications, retrieval pipelines, and AI backend services.",
     achievements: [
-      "Built forecasting models with Random Forest and XGBoost.",
-      "Engineered data pipelines that processed more than 500,000 records.",
-      "Built Power BI dashboards to track more than 40 KPIs.",
+      "Develop LLM applications and agent workflows with LangChain and LangGraph.",
+      "Build RAG pipelines and integrations with FastAPI, vector databases, and external APIs.",
     ],
   },
   {
-    id: "imarticus-learning",
-    company: "Imarticus Learning",
-    role: "Machine Learning Intern",
-    duration: "Jul–Aug 2023",
-    description: "Developed a customer churn model, worked on model CI/CD, and shared findings through visualizations.",
+    id: "99marketingservices",
+    company: "99MarketingServices",
+    role: "Python Developer",
+    duration: "May–Oct 2026",
+    description: "Built Python backend services, REST APIs, and internal automation.",
     achievements: [
-      "Developed a machine learning model to predict customer churn.",
-      "Implemented CI/CD pipelines for ML models.",
-      "Presented technical findings through data visualizations.",
+      "Developed Python services and REST APIs for automation workflows.",
+      "Integrated databases and improved application reliability through debugging.",
+    ],
+  },
+  {
+    id: "wooplix-technology",
+    company: "Wooplix Technology",
+    role: "AI Engineer Intern",
+    duration: "Jul–Sep 2023 and Jul–Sep 2024",
+    description: "Worked on machine learning, LLM applications, and semantic search.",
+    achievements: [
+      "Built machine learning models and RAG pipelines using Python and LangChain.",
+      "Worked on data preparation, model evaluation, and API integration.",
     ],
   },
 ];

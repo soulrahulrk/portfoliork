@@ -14,7 +14,7 @@ export const skillGroups = [
   {
     title: "LLM applications",
     skills: ["Embedding models", "Semantic search", "LLM re-ranking", "LangChain", "LangGraph"],
-    projects: ["recommendation-engine", "ai-csv-importer"],
+    projects: ["qwen3-fine-tuning", "jack-rag-assistant", "ai-csv-importer"],
     description: "Retrieve relevant results, extract structured fields, and put language models inside application workflows.",
   },
   {

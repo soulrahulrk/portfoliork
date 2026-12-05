@@ -9,7 +9,7 @@ export default function ExperiencePage() {
     <div className="site-shell portfolio-inner">
       <header className="page-heading">
         <h1>Experience</h1>
-        <p>Internships in data science and machine learning, from modeling and data pipelines to reporting and deployment.</p>
+        <p>Work across AI applications, Python backend development, and machine learning.</p>
       </header>
       <div className="details-grid">
         {experience.map((item) => (
@@ -25,7 +25,7 @@ export default function ExperiencePage() {
         <div className="section-heading"><h2>Education</h2></div>
         <div className="detail-panel">
           <h3>{profile.education}</h3>
-          <p>{profile.degree}</p>
+          <p>{profile.degree} · {profile.educationPeriod}</p>
         </div>
       </section>
     </div>

@@ -1,6 +1,6 @@
 # Rahul Kadyan · Portfolio
 
-A Next.js portfolio for applied AI, predictive modeling, and software development. The site includes six project case studies, a skills directory connected to those projects, and a printable web résumé.
+A Next.js portfolio for applied AI, predictive modeling, and software development. The site includes eight project case studies, a skills directory connected to those projects, and a printable web résumé.
 
 [Live portfolio](https://portfoliork-gamma.vercel.app)
 

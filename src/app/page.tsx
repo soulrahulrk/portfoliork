@@ -13,7 +13,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="site-kicker hero-role">{profile.role}</p>
           <h1 id="hero-title">Rahul<br />Kadyan<span>.</span></h1>
-          <p className="hero-description">I build LLM applications, recommendation systems, and predictive models, and turn them into tools people can use.</p>
+          <p className="hero-description">I build LLM applications, retrieval pipelines, and Python backend services. I’m a {profile.currentPosition}.</p>
           <div className="action-row">
             <a className="portfolio-button primary-button" href="#work">See my work <ArrowDown size={17} aria-hidden="true" /></a>
             <Link className="portfolio-button secondary-button" href="/resume">View résumé <ArrowUpRight size={17} aria-hidden="true" /></Link>
@@ -73,7 +73,7 @@ export default function Home() {
         </div>
         <div className="action-row">
           <a className="portfolio-button primary-button" href={profile.linkedin}>Connect on LinkedIn <ArrowUpRight size={17} aria-hidden="true" /></a>
-          <a className="portfolio-button secondary-button" href={profile.github}>GitHub <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="portfolio-button secondary-button" href={"mailto:" + profile.email}>Email <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
       </section>
     </div>
