@@ -1,13 +1,19 @@
+type ProjectPreview =
+  | { kind: "image"; src: string; alt: string }
+  | { kind: "flow"; steps: string[] }
+  | { kind: "metric"; value: string; label: string };
+
 export interface Project {
   id: string;
   title: string;
+  category: string;
   shortDescription: string;
   fullDescription: string;
   impact: string;
   tags: string[];
   metrics: { label: string; value: string }[];
-  githubUrl?: string;
-  liveUrl?: string;
+  githubUrl: string;
+  preview: ProjectPreview;
   architecture: {
     inputs: string[];
     processing: string[];
@@ -16,7 +22,6 @@ export interface Project {
     output: string[];
   };
   details: {
-    problemStatement: string;
     dataset: string;
     featureEngineering: string[];
     algorithms: string[];
@@ -27,94 +32,159 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "placement-llm",
-    title: "Placement LLM – College Placement Management System",
-    shortDescription: "LLM-powered platform for college placement cells to track and match student profiles.",
-    fullDescription: "An end-to-end college placement management system that uses LLMs and semantic search to automatically track student profiles, placement statuses, and match students with visiting companies based on eligibility criteria, CGPA filters, and skill requirements.",
-    impact: "Automated the entire student-company matching workflow using agentic LLMs.",
-    tags: ["Python", "LangChain", "LangGraph", "FastAPI", "ChromaDB"],
-    metrics: [
-      { label: "Architecture", value: "Agentic" },
-      { label: "Vector DB", value: "ChromaDB" },
-      { label: "Framework", value: "FastAPI" }
-    ],
+    id: "ai-csv-importer",
+    title: "AI CSV Importer",
+    category: "LLM application",
+    shortDescription: "Maps unfamiliar lead CSVs to a CRM schema, with a preview, live progress, and a local mock provider.",
+    fullDescription: "A CRM import workflow that uses a language model to infer what each column means from its header and sample values. Users can preview the source, confirm the import, and inspect results, including skipped rows.",
+    impact: "A single import flow handles varied CSV layouts without asking users to map every column by hand.",
+    tags: ["TypeScript", "Next.js", "Express", "Zod"],
+    metrics: [{ label: "Tests documented", value: "58" }],
+    githubUrl: "https://github.com/soulrahulrk/ai-csv-importer",
+    preview: { kind: "image", src: "/images/importer.webp", alt: "AI CSV Importer with the CSV upload area" },
     architecture: {
-      inputs: ["Student Profiles", "Company Requirements"],
-      processing: ["LLM Parsing", "Semantic Extraction"],
-      model: ["LangChain Agents", "Vector Embeddings"],
-      decision: ["Eligibility Matching", "Skill Assessment"],
-      output: ["Matched Candidates", "Placement Tracking Dashboard"]
+      inputs: ["Lead CSV", "Target CRM schema"],
+      processing: ["Parse rows", "Partition into batches"],
+      model: ["Provider adapter", "LLM field mapping"],
+      decision: ["Schema validation", "Retry failed batches"],
+      output: ["Live progress", "Import results", "CSV or JSON export"],
     },
     details: {
-      problemStatement: "College placement cells manually track hundreds of student profiles and match them against complex company eligibility criteria, which is error-prone and time-consuming.",
-      dataset: "Student academic records, resumes, and visiting company job descriptions.",
-      featureEngineering: [
-        "Extracted structured skills from unstructured resumes using LLMs",
-        "Generated vector embeddings for job descriptions"
-      ],
-      algorithms: ["LangGraph Agentic Workflows", "Semantic Search"],
-      challenges: "Ensuring 100% accuracy in eligibility filtering so no student is wrongly disqualified or qualified.",
-      futureImprovements: "Implement automated interview scheduling and feedback collection through the platform."
-    }
+      dataset: "Example lead CSVs with varied headers, values, and missing fields.",
+      featureEngineering: ["Uses both column names and sample values for field mapping.", "Shares one Zod schema across the import flow."],
+      algorithms: ["Semantic field mapping", "Bounded concurrent batches", "Retry backoff"],
+      challenges: "A failed batch can be retried or skipped without discarding successful batches.",
+      futureImprovements: "Evaluate mapping accuracy against a labeled set of realistic CSV layouts.",
+    },
   },
   {
     id: "recommendation-engine",
-    title: "SHL Assessment Recommendation Engine",
-    shortDescription: "Predictive recommendation system for candidate assessments.",
-    fullDescription: "An intelligent recommendation system using semantic search and LLM re-ranking, designed to suggest the optimal assessment tests for job candidates.",
-    impact: "Improved placement accuracy by 35% and achieved sub-100ms query times.",
-    tags: ["Python", "LangChain", "Vector DB", "FastAPI"],
-    metrics: [
-      { label: "Accuracy Gain", value: "35%" },
-      { label: "Profiles", value: "10K+" },
-      { label: "Query Time", value: "<100ms" }
-    ],
+    title: "SHL Assessment Recommender",
+    category: "Information retrieval",
+    shortDescription: "Uses semantic search and an LLM to rank assessments for a job description.",
+    fullDescription: "A recommendation prototype that accepts a job description or natural-language query, retrieves likely matches from the SHL catalog, and re-ranks them with an LLM. Results are available through FastAPI and Streamlit.",
+    impact: "Documents the retrieval pipeline and evaluates top-ten recommendations with Mean Recall@10.",
+    tags: ["Python", "FastAPI", "Streamlit", "sentence-transformers"],
+    metrics: [{ label: "Catalog entries", value: "377" }, { label: "Mean Recall@10 reported", value: "22.11%" }],
+    githubUrl: "https://github.com/soulrahulrk/shl-recommendation-engine-Description-SHL-Assessment-Recommendation-Engine",
+    preview: { kind: "flow", steps: ["Job description", "Semantic search", "LLM re-ranking"] },
     architecture: {
-      inputs: ["Candidate Profiles", "Job Descriptions"],
-      processing: ["Vector Embeddings", "Semantic Search"],
-      model: ["ChromaDB", "LLM Re-ranking"],
-      decision: ["Relevance Scoring"],
-      output: ["Top Recommended Assessments"]
+      inputs: ["Job description", "Assessment catalog"],
+      processing: ["Encode the query", "Retrieve similar assessments"],
+      model: ["MiniLM embeddings", "LLM re-ranking"],
+      decision: ["Rank candidates"],
+      output: ["Assessment names", "Catalog links"],
     },
     details: {
-      problemStatement: "Selecting the most predictive assessment tests for specialized technical roles is crucial for accurate candidate evaluation.",
-      dataset: "Proprietary candidate profiles and historical assessment data.",
-      featureEngineering: [
-        "Implemented vector embeddings with ChromaDB for 10K+ profiles"
-      ],
-      algorithms: ["Semantic Search", "LLM Re-ranking"],
-      challenges: "Handling 100+ concurrent requests efficiently with authentication and rate limiting.",
-      futureImprovements: "Incorporate active learning to continuously update the model based on recruiter feedback and long-term candidate retention data."
-    }
+      dataset: "377 Individual Test Solutions from the SHL catalog and a labeled benchmark for evaluation.",
+      featureEngineering: ["Embeds assessment text and job queries in the same vector space.", "Passes retrieved candidates to the re-ranker."],
+      algorithms: ["Semantic retrieval", "LLM re-ranking", "Mean Recall@10"],
+      challenges: "Role descriptions vary in length and specificity, and can require a mix of technical and behavioral assessments.",
+      futureImprovements: "Compare retrieval and re-ranking variants on a larger labeled query set.",
+    },
+  },
+  {
+    id: "ipl-prediction",
+    title: "IPL Prediction",
+    category: "Predictive modeling",
+    shortDescription: "Projects IPL innings totals and live win probabilities from ball-by-ball cricket data.",
+    fullDescription: "A cricket prediction project with live innings projections, win probabilities, and uncertainty estimates. It also offers pre-match predictions, a Flask API, and a Streamlit analysis dashboard.",
+    impact: "Reports performance on held-out matches for score error and the quality of predicted probabilities.",
+    tags: ["Python", "CatBoost", "PyTorch", "Flask"],
+    metrics: [{ label: "Held-out innings MAE", value: "15.36 runs" }, { label: "Held-out win accuracy", value: "67.12%" }, { label: "Held-out Brier score", value: "0.1681" }],
+    githubUrl: "https://github.com/soulrahulrk/ipl-prediction",
+    preview: { kind: "metric", value: "15.36", label: "Runs MAE on held-out innings" },
+    architecture: {
+      inputs: ["Cricsheet ball-by-ball data", "Current match state"],
+      processing: ["Create match-state features", "Prepare historical splits"],
+      model: ["PyTorch score model", "CatBoost win model"],
+      decision: ["Calibrate probabilities", "Estimate uncertainty"],
+      output: ["Innings projection", "Win probability", "Flask API"],
+    },
+    details: {
+      dataset: "Cricsheet IPL ball-by-ball records, split into training, calibration, and held-out evaluation sets.",
+      featureEngineering: ["Transforms ball-by-ball events into match-state features.", "Uses separate prediction workflows for live and pre-match estimates."],
+      algorithms: ["Entity embeddings", "Gradient-boosted trees", "Isotonic calibration"],
+      challenges: "Beyond predicting winners, live probabilities need to reflect uncertainty as match conditions change.",
+      futureImprovements: "Track calibration and score errors by innings phase across future seasons.",
+    },
+  },
+  {
+    id: "placement-llm",
+    title: "College Placement Intelligence",
+    category: "Decision support",
+    shortDescription: "A placement analytics prototype for eligibility scoring, company matching, and explanations.",
+    fullDescription: "A prototype for engineering college placement teams that evaluates eligibility and placement risks, then explains candidate rankings using academic and skills data.",
+    impact: "Surfaces the rules and factors behind rankings so placement teams can review them.",
+    tags: ["Python", "Streamlit", "Pydantic"],
+    metrics: [],
+    githubUrl: "https://github.com/soulrahulrk/college-placement-intelligence",
+    preview: { kind: "flow", steps: ["Eligibility criteria", "Scoring", "Explanations"] },
+    architecture: {
+      inputs: ["Student profiles", "Company criteria"],
+      processing: ["Validate profiles", "Calculate profile features"],
+      model: ["Eligibility rules", "Logistic regression"],
+      decision: ["Rank eligible profiles", "Explain scoring"],
+      output: ["Officer view", "Student view"],
+    },
+    details: {
+      dataset: "Structured student profiles, company criteria, and historical records modeled for the prototype.",
+      featureEngineering: ["Represents eligibility and skills as structured inputs.", "Supports spreadsheet data imports."],
+      algorithms: ["Rule-based eligibility", "Logistic regression", "Fairness auditing"],
+      challenges: "Users need to understand which factors affect a ranking and when to review the result manually.",
+      futureImprovements: "Evaluate the prototype on representative data with placement teams and validate scoring assumptions.",
+    },
   },
   {
     id: "voyage-estimation",
     title: "AI Voyage Estimation & Decision System",
-    shortDescription: "Predictive analytics for maritime shipping routes and risks.",
-    fullDescription: "A rule-based AI and decision pipeline designed to estimate voyage durations, fuel consumption, and integrate weather and port fees to optimize maritime routes.",
-    impact: "Optimized routes and reduced costs by 18%, processing 1000+ scenarios with 92% accuracy.",
-    tags: ["Python", "FastAPI", "MCP"],
-    metrics: [
-      { label: "Cost Reduction", value: "18%" },
-      { label: "Accuracy", value: "92%" },
-      { label: "Scenarios", value: "1000+" }
-    ],
+    category: "Decision support",
+    shortDescription: "Estimates maritime voyage costs, profitability, and risk using configurable rules.",
+    fullDescription: "A FastAPI project that turns route inputs, fuel costs, and port fees into voyage economics and risk categories. It documents how estimates are calculated and supports manual inputs when a tool fails.",
+    impact: "Makes the reasons behind a voyage recommendation visible and provides a path for manual review.",
+    tags: ["Python", "FastAPI", "MCP-style orchestration"],
+    metrics: [],
+    githubUrl: "https://github.com/soulrahulrk/AI-Voyage-Estimation-Decision-System",
+    preview: { kind: "flow", steps: ["Distance", "Fuel cost", "Profit and risk"] },
     architecture: {
-      inputs: ["Weather Data", "Fuel Costs", "Port Fees"],
-      processing: ["Rule-based AI Engine"],
-      model: ["Microservices Architecture"],
-      decision: ["Route Optimization Pipeline"],
-      output: ["Automated Decision Support"]
+      inputs: ["Route", "Freight and cost estimates"],
+      processing: ["Estimate distance", "Calculate fuel cost"],
+      model: ["Configurable business rules"],
+      decision: ["Evaluate profit bands", "Flag high-risk factors"],
+      output: ["Profit estimate", "Voyage recommendation"],
     },
     details: {
-      problemStatement: "Maritime voyage estimation requires complex integration of weather, fuel costs, and port fees to find the most cost-effective routes.",
-      dataset: "Real-time weather APIs, maritime fuel cost indices, and port fee schedules.",
-      featureEngineering: [
-        "Engineered real-time data pipelines for dynamic weather updates"
-      ],
-      algorithms: ["Rule-based Heuristics", "Optimization Algorithms"],
-      challenges: "Engineered microservices architecture with FastAPI for real-time analysis and automated decision support.",
-      futureImprovements: "Integrate LLMs via MCP for natural language querying of voyage data and dynamic risk analysis."
-    }
-  }
+      dataset: "Route inputs and cost assumptions including fuel, port fees, and freight.",
+      featureEngineering: ["Calculates fuel and port cost ratios.", "Separates inputs requiring manual review from standard rule checks."],
+      algorithms: ["Deterministic estimates", "Configurable risk thresholds"],
+      challenges: "Estimation steps can fail independently, so the workflow exposes partial results and lets users supply missing values.",
+      futureImprovements: "Validate route and cost assumptions with live port and distance data.",
+    },
+  },
+  {
+    id: "deskly",
+    title: "Deskly",
+    category: "Full-stack application",
+    shortDescription: "A keyboard-friendly help desk with ticket queues, analytics, and a reviewable audit log.",
+    fullDescription: "A full-stack help desk with ticket assignment, internal notes, customer replies, search, role-based access, and ticket analytics.",
+    impact: "Shows how support teams can move from a live queue to analytics and trace changes through an audit log.",
+    tags: ["TypeScript", "Next.js", "Prisma"],
+    metrics: [],
+    githubUrl: "https://github.com/soulrahulrk/deskly",
+    preview: { kind: "image", src: "/images/deskly.webp", alt: "Deskly dashboard with ticket analytics and support metrics" },
+    architecture: {
+      inputs: ["Support tickets", "Agent actions"],
+      processing: ["Validate actions", "Enforce roles on the server"],
+      model: ["Prisma data model", "Ticket analytics"],
+      decision: ["Filter and sort", "Aggregate activity"],
+      output: ["Ticket queues", "Audit log", "Reports"],
+    },
+    details: {
+      dataset: "Seeded demonstration tickets, contacts, and support team members.",
+      featureEngineering: ["Computes ticket trends and status counts from ticket records.", "Separates internal notes from customer-visible replies."],
+      algorithms: ["Server-side search and pagination", "Role-based access control", "Audit logging"],
+      challenges: "Permission checks and audit events need to stay consistent across ticket actions.",
+      futureImprovements: "Expand keyboard and workflow testing for agents working through busy queues.",
+    },
+  },
 ];
