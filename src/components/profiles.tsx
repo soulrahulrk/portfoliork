@@ -1,3 +1,4 @@
+import { Rewind } from './rewind';
 import { ArrowUpRight, CodeXml, GitFork, BriefcaseBusiness } from 'lucide-react';
 import { profile } from '@/lib/data/profile';
 import AnimatedContent from '@/components/ui/animated-content';
@@ -30,29 +31,7 @@ export function Profiles() {
             View profile ↗
           </a>
         </div>
-        <div className="mono">Activity snapshot</div>
-        <div className="score">
-          <strong>1,225</strong> problems solved
-        </div>
-        <div className="difficulty">
-          {[360, 627, 238].map((n) => (
-            <span key={n} style={{ flex: n }} />
-          ))}
-        </div>
-        <div className="legend">
-          <span>360 easy</span>
-          <span>627 medium</span>
-          <span>238 hard</span>
-        </div>
-        <p>308 active days · 80-day longest streak</p>
-        <a
-          className="text-link"
-          href="/previews/leetcode-journey.png"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          See activity calendar ↗
-        </a>
+        <Rewind />
       </article>
       <article>
         <div className="section-head">

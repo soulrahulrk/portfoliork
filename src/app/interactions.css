@@ -369,3 +369,104 @@ button {
     min-height: 2.9em;
   }
 }
+.switch {
+  display: inline-flex;
+  gap: 3px;
+  border: 1px solid #393a4c;
+  background: #101018;
+  border-radius: 30px;
+  padding: 4px;
+  margin-bottom: 18px;
+}
+.switch button {
+  font-size: 13px;
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: #c3c6d5;
+}
+.switch [aria-pressed='true'] {
+  background: #37334f;
+  color: white;
+}
+.arcade {
+  font: 14px/1.5 monospace;
+  background:
+    linear-gradient(90deg, #70ff9010 1px, transparent 1px) 0 0/45px 100%,
+    repeating-linear-gradient(#9bffb005 0 1px, transparent 1px 4px),
+    #090f10;
+  border: 1px solid #2b4936;
+  border-radius: 14px;
+  padding: 20px;
+}
+.totals {
+  display: flex;
+  gap: 15%;
+  color: #acd5b8;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.totals strong {
+  display: block;
+  color: white;
+  font-size: clamp(24px, 3vw, 38px);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.segments {
+  display: grid;
+  grid-template-columns: 56px 1fr 28px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.segments span {
+  display: block;
+  background: repeating-linear-gradient(90deg, #64dea4 0 6px, transparent 6px 8px);
+  height: 11px;
+}
+.segments:nth-child(3) span {
+  background-image: repeating-linear-gradient(90deg, #ffca57 0 6px, transparent 6px 8px);
+}
+.segments:nth-child(4) span {
+  background-image: repeating-linear-gradient(90deg, #fd7275 0 6px, transparent 6px 8px);
+}
+.rewards {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #274432;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  color: #b1ff92;
+  font-size: 13px;
+}
+.rewards span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+@media (max-width: 460px) {
+  .arcade {
+    padding: 14px;
+  }
+  .switch button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .rewards {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes meter {
+    from {
+      scale: 0 1;
+    }
+  }
+  .segments span {
+    animation: meter 0.55s ease-out;
+    transform-origin: left;
+  }
+}
