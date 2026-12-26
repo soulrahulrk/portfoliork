@@ -39,7 +39,7 @@ export const projects: Project[] = [
     fullDescription: "A parameter-efficient fine-tuning pipeline for a multilingual assistant. It covers dataset cleaning and augmentation, adapter training with Unsloth, evaluation, GGUF export, and vLLM serving configuration.",
     impact: "Documents the workflow from multilingual data preparation to model evaluation and deployment configuration.",
     tags: ["Python", "QLoRA", "Unsloth", "Hugging Face", "vLLM"],
-    metrics: [{ label: "Base model parameters", value: "8B" }],
+    metrics: [{ label: "Base model parameters", value: "8B" }, {label:"Trainable parameters",value:"0.53%"},{label:"Training loss",value:"1.4033"},{label:"Evaluation loss",value:"1.502"}],
     githubUrl: "https://github.com/soulrahulrk/model-finetune",
     preview: { kind: "flow", steps: ["Prepare data", "Fine-tune Qwen3-8B", "Evaluate and export"] },
     architecture: {

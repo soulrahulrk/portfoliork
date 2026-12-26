@@ -11,3 +11,11 @@ Edit project case studies, skills and work history in `src/lib/data`. The featur
 ## Design references
 
 Original implementation informed by [Kernel.dev](https://www.framer.com/marketplace/templates/kernel-dev/), [Galaxy](https://reactbits.dev/backgrounds/galaxy), [shadcn/ui](https://ui.shadcn.com/docs/components/button) and [Aceternity card interactions](https://ui.aceternity.com/components/3d-card-effect).
+
+## Interactive portfolio
+
+The project explorer filters case studies by discipline. Radix Dialog provides keyboard navigation and focus management for the preview galleries. The site adapts [React Bits AnimatedContent](https://reactbits.dev/animations/animated-content) and [Aceternity UI 3D Card](https://ui.aceternity.com/components/3d-card-effect) with reduced-motion checks. The LeetCode summary is a static snapshot from the GitHub profile.
+
+Each file in public/demos is a copy of browser-demo/index.html in the corresponding GitHub project. To refresh one, test the project demo first, then copy it to public/demos using the case study ID and the .html extension. Demos use browser state, recorded outputs and local calculations. They never access production records, external inference or credentials.
+
+Preview assets in public/previews come from the projects' docs/screenshots, evidence or docs/report_assets directories, the local voyage frontend, and the existing GitHub profile. Text examples are based on the SHL submission CSV, the sample jobs file and Jack's documented conversation.

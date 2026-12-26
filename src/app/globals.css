@@ -190,12 +190,6 @@ footer a:hover,
   .bio h1 {
     animation: resolve 0.55s ease-out;
   }
-  .cover {
-    transition: transform 0.35s;
-  }
-  .case:hover .cover {
-    transform: perspective(900px) rotateX(3deg) translateY(-4px);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .rk * {
@@ -294,57 +288,6 @@ footer a:hover,
 }
 .case {
   display: block;
-}
-.cover {
-  aspect-ratio: 1.75;
-  position: relative;
-  border-radius: 16px;
-  background: #e1ece7;
-  overflow: hidden;
-}
-.cover img {
-  object-fit: cover;
-  object-position: top;
-}
-.cover svg {
-  height: 100%;
-  width: 100%;
-  transition: transform 0.4s;
-}
-.case:hover svg {
-  transform: scale(1.08);
-}
-.cover .mono {
-  position: absolute;
-  top: 17px;
-  left: 20px;
-  color: inherit;
-  font-size: 11px;
-  font-weight: 600;
-}
-.mint {
-  background: radial-gradient(ellipse at bottom, #283e76, #121d34);
-  color: #86c9ff;
-}
-.lilac {
-  background: radial-gradient(ellipse at bottom, #563781, #231938);
-  color: #d1a6ff;
-}
-.peach {
-  background: radial-gradient(ellipse at bottom, #733456, #34182b);
-  color: #ffa6d5;
-}
-.sky {
-  background: #cfe3fc;
-  color: #224b80;
-}
-.lemon {
-  background: #f5edb6;
-  color: #795820;
-}
-.aqua {
-  background: #bde9ed;
-  color: #0b5962;
 }
 .rk h3,
 .rk .detail-panel h2 {

@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowDown, Mail, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { SocialLinks } from './profiles';
 import { profile } from '@/lib/data/profile';
 
 // Render a rippled spherical grid once. Pointer movement only moves the composite.
@@ -106,6 +107,7 @@ export function Hero() {
             </a>
           </Button>
         </div>
+        <SocialLinks />
       </div>
       <Field />
     </section>
