@@ -98,21 +98,36 @@ button {
 }
 .preview-cover img {
   position: absolute;
-  top: 10%;
-  left: 6%;
-  width: 88%;
+  top: 7%;
+  left: 5%;
+  width: 90%;
   height: auto;
   border-radius: 8px;
   box-shadow: 0 4px 30px #0005;
 }
 .preview-cover.qwen3-fine-tuning {
-  background: linear-gradient(145deg, #743b68, #361932);
+  background: linear-gradient(145deg, #9676d1, #38295b);
 }
 .preview-cover.deskly {
-  background: linear-gradient(145deg, #56479b, #201c3b);
+  background: linear-gradient(145deg, #bdcaff, #787bd3);
 }
-.preview-cover.ipl-prediction img {
-  top: 21%;
+.preview-cover.ipl-prediction {
+  background: linear-gradient(145deg, #90e2cb, #458883);
+}
+.preview-cover.jack-rag-assistant {
+  background: linear-gradient(145deg, #5f4387, #b897ee);
+}
+.preview-cover.recommendation-engine {
+  background: linear-gradient(145deg, #b2e1ff, #4c89b5);
+}
+.preview-cover.placement-llm {
+  background: linear-gradient(145deg, #e1d7ff, #9c82da);
+}
+.preview-cover.ai-csv-importer {
+  background: linear-gradient(145deg, #bce8d9, #72af95);
+}
+.preview-cover.voyage-estimation {
+  background: linear-gradient(145deg, #8ac5c5, #2c6374);
 }
 .expand {
   position: absolute;

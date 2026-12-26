@@ -122,19 +122,22 @@ export function Preview({
   inline?: boolean;
 }) {
   const [index, setIndex] = useState(0);
-  const list = slides[id];
-  if (!list) return null;
+  const originals = slides[id];
+  if (!originals) return null;
+  const list: Slide[] = [
+    { image: 'demo-' + id, caption: title + ' · Interactive browser demo' },
+    ...originals,
+  ];
   const current = list[index];
   function step(delta: number) {
     setIndex((n) => (n + delta + list.length) % list.length);
   }
-  const source =
-    url +
-    ({
-      'recommendation-engine': '/blob/HEAD/rahul_kadyan.csv',
-      'placement-llm': '/blob/HEAD/jobs.json',
-      'jack-rag-assistant': '#readme',
-    }[id] ?? '');
+  const originalPath = {
+    'recommendation-engine': '/blob/HEAD/rahul_kadyan.csv',
+    'placement-llm': '/blob/HEAD/jobs.json',
+    'jack-rag-assistant': '#readme',
+  }[id];
+  const source = url + (index === 0 ? '/tree/main/browser-demo' : (originalPath ?? ''));
   return (
     <Dialog.Root
       onOpenChange={(open) => {
