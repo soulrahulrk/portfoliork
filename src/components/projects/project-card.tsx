@@ -22,7 +22,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
       </Link>
       <div className="tools">{p.tags.slice(0, 3).join('  ·  ')}</div>
       <div className="demo-links">
-        <a href={'/demos/' + p.id + '.html'}>Try live demo ↗</a>
+        <a href={p.liveUrl ?? '/demos/' + p.id + '.html'}>{p.liveUrl ? 'Open app ↗' : 'Try live demo ↗'}</a>
         <Link href={'/projects/' + p.id}>Case study →</Link>
       </div>
     </article>

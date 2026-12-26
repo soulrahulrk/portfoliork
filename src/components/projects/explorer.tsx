@@ -3,13 +3,14 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 const groups: Record<string, string[]> = {
   'AI & retrieval': [
+    'sms',
     'qwen3-fine-tuning',
     'recommendation-engine',
     'jack-rag-assistant',
     'ai-csv-importer',
   ],
-  'Prediction & decisions': ['ipl-prediction', 'placement-llm', 'voyage-estimation'],
-  'Web apps': ['deskly', 'ai-csv-importer', 'voyage-estimation'],
+  'Prediction & decisions': ['demand', 'ipl-prediction', 'placement-llm', 'voyage-estimation'],
+  'Web apps': ['jobs', 'deskly', 'ai-csv-importer', 'voyage-estimation'],
 };
 export function Explorer({ cards }: { cards: { id: string; node: ReactNode }[] }) {
   const [filter, setFilter] = useState('All');

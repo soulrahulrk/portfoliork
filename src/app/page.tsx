@@ -14,7 +14,7 @@ export default function Home() {
       <section className="shell block" id="work">
         <div className="section-head">
           <h2>Selected projects</h2>
-          <Link href="/projects">All 8 projects ↗</Link>
+          <Link href="/projects">All {projects.length} projects ↗</Link>
         </div>
         <AnimatedContent
           distance={32}

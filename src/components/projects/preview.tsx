@@ -123,8 +123,11 @@ export function Preview({
 }) {
   const [index, setIndex] = useState(0);
   const originals = slides[id];
-  if (!originals) return null;
-  const list: Slide[] = [
+  const live = ['sms', 'demand', 'jobs'].includes(id);
+  if (!originals && !live) return null;
+  const list: Slide[] = live ? [
+    { image: 'live-' + id, caption: title + ' · Live workflow with example input' },
+  ] : [
     { image: 'demo-' + id, caption: title + ' · Interactive browser demo' },
     ...originals,
   ];
@@ -137,7 +140,7 @@ export function Preview({
     'placement-llm': '/blob/HEAD/jobs.json',
     'jack-rag-assistant': '#readme',
   }[id];
-  const source = url + (index === 0 ? '/tree/main/browser-demo' : (originalPath ?? ''));
+  const source = live ? "https://github.com/soulrahulrk/rahul-live-tools" : url + (index === 0 ? '/tree/main/browser-demo' : (originalPath ?? ''));
   return (
     <Dialog.Root
       onOpenChange={(open) => {

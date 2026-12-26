@@ -8,8 +8,7 @@ export default function Projects() {
       <header className="page-heading">
         <h1>Projects</h1>
         <p>
-          Try a browser demo, inspect the project output or open a case study. Each demo runs
-          locally with examples from its repository.
+          Open an app to use your own data or try a browser demo with examples. Each case study explains what runs online and what the original project covers.
         </p>
       </header>
       <Explorer

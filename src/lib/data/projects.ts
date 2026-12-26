@@ -13,6 +13,8 @@ export interface Project {
   tags: string[];
   metrics: { label: string; value: string }[];
   githubUrl: string;
+  liveUrl?: string;
+  hostedScope?: string;
   preview: ProjectPreview;
   architecture: {
     inputs: string[];
@@ -85,6 +87,8 @@ export const projects: Project[] = [
   },
   {
     id: "ai-csv-importer",
+    liveUrl: "https://rahul-live-tools.vercel.app/csv/",
+    hostedScope: "The live mapper uses heading aliases and sample values, lets you correct columns, and exports accepted and skipped rows. Paid provider adapters remain in the original project.",
     title: "AI-Powered CSV Importer — GrowEasy CRM",
     category: "LLM application",
     shortDescription: "Maps unfamiliar lead CSVs to a CRM schema, with a preview, live progress, and a local mock provider.",
@@ -137,6 +141,8 @@ export const projects: Project[] = [
   },
   {
     id: "ipl-prediction",
+    liveUrl: "https://rahul-live-tools.vercel.app/ipl/",
+    hostedScope: "The live first-innings model uses completed overs, runs and wickets. On 142 held-out matches it averaged 14.8 runs of error against 19.2 for current run rate. The broader project below also covers win probabilities.",
     title: "IPL Prediction",
     category: "Predictive modeling",
     shortDescription: "Projects IPL innings totals and live win probabilities from ball-by-ball cricket data.",
@@ -215,6 +221,8 @@ export const projects: Project[] = [
   },
   {
     id: "deskly",
+    liveUrl: "https://rahul-live-tools.vercel.app/deskly/",
+    hostedScope: "Create and manage personal tickets, search the queue and export CSV. Multi-agent roles and full audit logs are part of the original application.",
     title: "Deskly",
     category: "Full-stack application",
     shortDescription: "A keyboard-friendly help desk with ticket queues, analytics, and a reviewable audit log.",
@@ -239,4 +247,191 @@ export const projects: Project[] = [
       futureImprovements: "Expand keyboard and workflow testing for agents working through busy queues.",
     },
   },
+{
+  "id": "sms",
+    liveUrl: "https://rahul-live-tools.vercel.app/sms/",
+    hostedScope: "Messages are processed in memory. Remove codes and identifying details before checking.",
+  "title": "Signal check",
+  "category": "Text classification",
+  "shortDescription": "Check a redacted text for spam and see which words influenced the score.",
+  "fullDescription": "I trained a small text classifier in Colab and exported the vocabulary, IDF values and model weights as JSON. A Python endpoint scores the message and explains the strongest word contributions.",
+  "impact": "On 1,032 held-out messages, the classifier caught 121 of 128 spam texts and flagged six legitimate messages.",
+  "tags": [
+    "Python",
+    "scikit-learn",
+    "TF-IDF"
+  ],
+  "metrics": [
+    {
+      "label": "Spam F1",
+      "value": "0.949"
+    },
+    {
+      "label": "Keyword F1",
+      "value": "0.558"
+    },
+    {
+      "label": "Recall",
+      "value": "94.5%"
+    }
+  ],
+  "githubUrl": "https://github.com/soulrahulrk/rahul-live-tools",
+  "preview": {
+    "kind": "image",
+    "src": "/previews/live-sms.png",
+    "alt": "Signal check live workflow"
+  },
+  "architecture": {
+    "inputs": [
+      "Redacted SMS"
+    ],
+    "processing": [
+      "Normalize and tokenize"
+    ],
+    "model": [
+      "TF-IDF and logistic regression"
+    ],
+    "decision": [
+      "Inspect weighted terms"
+    ],
+    "output": [
+      "Score and coverage"
+    ]
+  },
+  "details": {
+    "dataset": "UCI SMS Spam Collection by Almeida and Hidalgo. After deduplication the dataset contained 5,159 messages.",
+    "featureEngineering": [
+      "Fit the vocabulary on training examples only.",
+      "Abstain if no terms are recognized."
+    ],
+    "algorithms": [
+      "TF-IDF",
+      "Logistic regression"
+    ],
+    "challenges": "The historical English corpus misses contemporary campaigns and other languages. A low spam score cannot establish trust.",
+    "futureImprovements": "Evaluate with newer, multilingual data grouped by campaign."
+  }
+},
+{
+  "id": "demand",
+    liveUrl: "https://rahul-live-tools.vercel.app/demand/",
+    hostedScope: "Enter at least 14 consecutive daily counts. With 28 or more days, compare the three methods using your recent history.",
+  "title": "Day ahead",
+  "category": "Demand forecasting",
+  "shortDescription": "Estimate tomorrow’s demand and compare three methods against your recent counts.",
+  "fullDescription": "Enter consecutive daily counts to compare a learned forecast with yesterday and the same weekday last week. With 28 days of data, the tool selects the method with the smallest recent error.",
+  "impact": "On 147 held-out bike rental days, the learned blend reduced average absolute error from 878 to 807 rentals compared with repeating the previous day.",
+  "tags": [
+    "Python",
+    "Ridge regression",
+    "Time series"
+  ],
+  "metrics": [
+    {
+      "label": "Model MAE",
+      "value": "807"
+    },
+    {
+      "label": "Previous day",
+      "value": "878"
+    },
+    {
+      "label": "Previous week",
+      "value": "1,195"
+    }
+  ],
+  "githubUrl": "https://github.com/soulrahulrk/rahul-live-tools",
+  "preview": {
+    "kind": "image",
+    "src": "/previews/live-demand.png",
+    "alt": "Day ahead live workflow"
+  },
+  "architecture": {
+    "inputs": [
+      "Daily counts"
+    ],
+    "processing": [
+      "Build lagged features"
+    ],
+    "model": [
+      "Positive ridge weights"
+    ],
+    "decision": [
+      "Compare rolling errors"
+    ],
+    "output": [
+      "Next-day estimate"
+    ]
+  },
+  "details": {
+    "dataset": "UCI Bike Sharing by Hadi Fanaee-T. Daily Capital Bikeshare rentals in Washington, DC from 2011 to 2012.",
+    "featureEngineering": [
+      "Use only earlier observations for each forecast.",
+      "Normalize coefficients to make the forecast scale with supplied counts."
+    ],
+    "algorithms": [
+      "Positive ridge",
+      "Rolling backtest"
+    ],
+    "challenges": "Weather, holidays and inventory shortages are unobserved. Results on rental demand may not transfer to other businesses.",
+    "futureImprovements": "Measure performance on independent retail and staffing series."
+  }
+},
+{
+  "id": "jobs",
+    liveUrl: "https://rahul-live-tools.vercel.app/jobs/",
+    hostedScope: "Save applications in a browser-specific Supabase queue. No Gmail connection or automated applications.",
+  "title": "Jobfind",
+  "category": "Job search",
+  "shortDescription": "Check which skills appear in a job description and track the application in a private queue.",
+  "fullDescription": "Compare a posting with your own skills, review experience and work-location signals, then save the result to an application tracker.",
+  "impact": "The hosted version works with pasted postings and allows status changes, filtering and CSV export without linking an inbox.",
+  "tags": [
+    "Python",
+    "Supabase",
+    "React"
+  ],
+  "metrics": [
+    {
+      "label": "Application stages",
+      "value": "5"
+    }
+  ],
+  "githubUrl": "https://github.com/soulrahulrk/Jobfind",
+  "preview": {
+    "kind": "image",
+    "src": "/previews/live-jobs.png",
+    "alt": "Jobfind live workflow"
+  },
+  "architecture": {
+    "inputs": [
+      "Skills and job description"
+    ],
+    "processing": [
+      "Extract exact phrases"
+    ],
+    "model": [
+      "Word-boundary matching"
+    ],
+    "decision": [
+      "Review skill coverage"
+    ],
+    "output": [
+      "Saved application"
+    ]
+  },
+  "details": {
+    "dataset": "The user supplies the job descriptions and skill list. Only manually saved application details persist.",
+    "featureEngineering": [
+      "Normalize repeated skill terms.",
+      "Separate mentioned skills from missing phrases."
+    ],
+    "algorithms": [
+      "Phrase matching",
+      "Row-level security"
+    ],
+    "challenges": "Coverage depends on wording. It cannot predict hiring decisions. Browser-bound storage has no account recovery.",
+    "futureImprovements": "Test synonym matching against a labeled role and skill dataset."
+  }
+}
 ];

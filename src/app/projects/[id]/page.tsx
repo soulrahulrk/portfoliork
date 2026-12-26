@@ -41,14 +41,16 @@ export default async function ProjectDetails({ params }: ProjectPageProps) {
         <p className="site-kicker">{project.category}</p>
         <h1>{project.title}</h1>
         <p>{project.fullDescription}</p>
+        {project.hostedScope && <p><strong>Live app</strong> · {project.hostedScope}{' '}
+          <a className="text-link" href="https://github.com/soulrahulrk/rahul-live-tools">Backend and tests ↗</a></p>}
         <ul className="tech-list">
           {project.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
         </ul>
         <div className="detail-buttons">
-          <a className="portfolio-button primary-button" href={'/demos/' + project.id + '.html'}>
-            Try live demo ↗
+          <a className="portfolio-button primary-button" href={project.liveUrl ?? '/demos/' + project.id + '.html'}>
+            {project.liveUrl ? 'Open app ↗' : 'Try live demo ↗'}
           </a>
           <Preview inline id={project.id} title={project.title} url={project.githubUrl} />
           <a href={project.githubUrl} className="text-link">
