@@ -34,6 +34,38 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "radar",
+    title: "Issue Radar",
+    category: "Information retrieval",
+    shortDescription: "Find earlier GitHub reports, compare symptoms and record a triage decision.",
+    fullDescription: "Paste a public issue link or import a backlog. Compare keyword and learned rankings, inspect the evidence and export decisions. An offline Python command also replays a repository in creation order.",
+    hostedScope: "The browser searches a subset of public GitHub issues. Decisions stay in the browser. Nothing is posted to GitHub.",
+    impact: "On 255 VS Code cases, the learned ranker found the linked report in the first five results 81 times, versus 66 for BM25. BM25 ranked it first more often.",
+    tags: ["Python", "BM25", "scikit-learn", "Colab"],
+    metrics: [
+      {label: "Training pairs", value: "43,735"},
+      {label: "Firefox top 5", value: "171/456"},
+      {label: "VS Code top 5", value: "81/255"}
+    ],
+    liveUrl: "https://rahul-live-tools.vercel.app/radar/",
+    githubUrl: "https://github.com/soulrahulrk/rahul-live-tools/blob/main/RADAR.md",
+    preview: {kind: "image",src: "/previews/live-radar.png",alt: "Issue Radar comparing a VS Code report with earlier issues"},
+    architecture: {
+      inputs: ["Public issue link or JSON export"],
+      processing: ["Filter by creation time", "Rank terms in an inverted index"],
+      model: ["BM25", "95 gradient-boosted trees"],
+      decision: ["Compare reports and review the evidence"],
+      output: ["Exportable decision log"]
+    },
+    details: {
+      dataset: "GitBugs by Avinash Patil. Train on Firefox reports through 2022, validate on 2023, test on later reports and evaluate transfer to VS Code.",
+      featureEngineering: ["Retrieve earlier candidates by title and body.", "Compare word pairs, title trigrams and error signatures."],
+      algorithms: ["BM25", "Gradient boosting"],
+      challenges: "The ranker cannot recover reports missing from its candidate pool. GitHub search is partial and duplicate links are incomplete.",
+      futureImprovements: "Evaluate semantic retrieval against the frozen lexical baseline and measure precision on independently reviewed cases."
+    },
+  },
+  {
     id: "qwen3-fine-tuning",
     title: "Qwen3-8B LLM Fine-Tuning Pipeline",
     category: "LLM engineering",
@@ -247,136 +279,6 @@ export const projects: Project[] = [
       futureImprovements: "Expand keyboard and workflow testing for agents working through busy queues.",
     },
   },
-{
-  "id": "sms",
-    liveUrl: "https://rahul-live-tools.vercel.app/sms/",
-    hostedScope: "Messages are processed in memory. Remove codes and identifying details before checking.",
-  "title": "Signal check",
-  "category": "Text classification",
-  "shortDescription": "Check a redacted text for spam and see which words influenced the score.",
-  "fullDescription": "I trained a small text classifier in Colab and exported the vocabulary, IDF values and model weights as JSON. A Python endpoint scores the message and explains the strongest word contributions.",
-  "impact": "Of 1,032 test messages, the live classifier scored 1,019 and withheld a score for 13. It caught 121 of 128 spam texts and flagged six legitimate messages.",
-  "tags": [
-    "Python",
-    "scikit-learn",
-    "TF-IDF"
-  ],
-  "metrics": [
-    {
-      "label": "Spam F1",
-      "value": "0.949"
-    },
-    {
-      "label": "Keyword F1",
-      "value": "0.558"
-    },
-    {
-      "label": "Recall",
-      "value": "94.5%"
-    }
-  ],
-  "githubUrl": "https://github.com/soulrahulrk/rahul-live-tools",
-  "preview": {
-    "kind": "image",
-    "src": "/previews/live-sms.png",
-    "alt": "Signal check live workflow"
-  },
-  "architecture": {
-    "inputs": [
-      "Redacted SMS"
-    ],
-    "processing": [
-      "Normalize and tokenize"
-    ],
-    "model": [
-      "TF-IDF and logistic regression"
-    ],
-    "decision": [
-      "Inspect weighted terms"
-    ],
-    "output": [
-      "Score and coverage"
-    ]
-  },
-  "details": {
-    "dataset": "UCI SMS Spam Collection by Almeida and Hidalgo. After deduplication the dataset contained 5,159 messages.",
-    "featureEngineering": [
-      "Fit the vocabulary on training examples only.",
-      "Require two known words and at least 30% vocabulary coverage before scoring."
-    ],
-    "algorithms": [
-      "TF-IDF",
-      "Logistic regression"
-    ],
-    "challenges": "The historical English corpus misses contemporary campaigns and other languages. A low spam score cannot establish trust.",
-    "futureImprovements": "Evaluate with newer, multilingual data grouped by campaign."
-  }
-},
-{
-  "id": "demand",
-    liveUrl: "https://rahul-live-tools.vercel.app/demand/",
-    hostedScope: "Upload a dated CSV or enter consecutive counts. Download the daily backtest to inspect errors. With 28 days, the app selects a method and shows a range based on previous errors.",
-  "title": "Day ahead",
-  "category": "Demand forecasting",
-  "shortDescription": "Estimate tomorrow’s demand and compare three methods against your recent counts.",
-  "fullDescription": "Enter consecutive daily counts to compare a learned forecast with yesterday and the same weekday last week. With 28 days of data, the tool selects the method with the smallest recent error.",
-  "impact": "Across 147 test days, average absolute error was 878 rentals for repeating yesterday, 807 for the learned blend and 800 for the live selection rule. The historical range covered 107 days.",
-  "tags": [
-    "Python",
-    "Ridge regression",
-    "Time series"
-  ],
-  "metrics": [
-    {
-      "label": "Model MAE",
-      "value": "807"
-    },
-    {
-      "label": "Previous day",
-      "value": "878"
-    },
-    {
-      "label": "Previous week",
-      "value": "1,195"
-    }
-  ],
-  "githubUrl": "https://github.com/soulrahulrk/rahul-live-tools",
-  "preview": {
-    "kind": "image",
-    "src": "/previews/live-demand.png",
-    "alt": "Day ahead live workflow"
-  },
-  "architecture": {
-    "inputs": [
-      "Daily counts"
-    ],
-    "processing": [
-      "Build lagged features"
-    ],
-    "model": [
-      "Positive ridge weights"
-    ],
-    "decision": [
-      "Compare rolling errors"
-    ],
-    "output": [
-      "Next-day estimate"
-    ]
-  },
-  "details": {
-    "dataset": "UCI Bike Sharing by Hadi Fanaee-T. Daily Capital Bikeshare rentals in Washington, DC from 2011 to 2012.",
-    "featureEngineering": [
-      "Use only earlier observations for each forecast.",
-      "Normalize coefficients to make the forecast scale with supplied counts."
-    ],
-    "algorithms": [
-      "Positive ridge",
-      "Rolling backtest"
-    ],
-    "challenges": "Weather, holidays and inventory shortages are unobserved. Results on rental demand may not transfer to other businesses.",
-    "futureImprovements": "Measure performance on independent retail and staffing series."
-  }
-},
 {
   "id": "jobs",
     liveUrl: "https://rahul-live-tools.vercel.app/jobs/",

@@ -123,7 +123,7 @@ export function Preview({
 }) {
   const [index, setIndex] = useState(0);
   const originals = slides[id];
-  const live = ['sms', 'demand', 'jobs'].includes(id);
+  const live = ['radar', 'jobs'].includes(id);
   if (!originals && !live) return null;
   const list: Slide[] = live ? [
     { image: 'live-' + id, caption: title + ' · Live workflow with example input' },
