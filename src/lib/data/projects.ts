@@ -88,7 +88,7 @@ export const projects: Project[] = [
   {
     id: "ai-csv-importer",
     liveUrl: "https://rahul-live-tools.vercel.app/csv/",
-    hostedScope: "The live mapper uses heading aliases and sample values, lets you correct columns, and exports accepted and skipped rows. Paid provider adapters remain in the original project.",
+    hostedScope: "Review suggested columns, identify duplicate rows and download a report of invalid contact fields. The hosted importer uses rules. Paid model providers remain optional in the original build.",
     title: "AI-Powered CSV Importer — GrowEasy CRM",
     category: "LLM application",
     shortDescription: "Maps unfamiliar lead CSVs to a CRM schema, with a preview, live progress, and a local mock provider.",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
   {
     id: "ipl-prediction",
     liveUrl: "https://rahul-live-tools.vercel.app/ipl/",
-    hostedScope: "The live first-innings model uses completed overs, runs and wickets. On 142 held-out matches it averaged 14.8 runs of error against 19.2 for current run rate. The broader project below also covers win probabilities.",
+    hostedScope: "The live first-innings model uses completed overs, runs and wickets. It averaged 14.8 runs of error across 142 held-out matches. Over-specific ranges covered 1,701 of 2,096 eligible score updates. The tool flags inputs beyond the training data.",
     title: "IPL Prediction",
     category: "Predictive modeling",
     shortDescription: "Projects IPL innings totals and live win probabilities from ball-by-ball cricket data.",
@@ -222,7 +222,7 @@ export const projects: Project[] = [
   {
     id: "deskly",
     liveUrl: "https://rahul-live-tools.vercel.app/deskly/",
-    hostedScope: "Create and manage personal tickets, search the queue and export CSV. Multi-agent roles and full audit logs are part of the original application.",
+    hostedScope: "Filter personal tickets by stage or priority, export matches and restore a backup on another device. Team roles and the full audit log are part of the original application.",
     title: "Deskly",
     category: "Full-stack application",
     shortDescription: "A keyboard-friendly help desk with ticket queues, analytics, and a reviewable audit log.",
@@ -255,7 +255,7 @@ export const projects: Project[] = [
   "category": "Text classification",
   "shortDescription": "Check a redacted text for spam and see which words influenced the score.",
   "fullDescription": "I trained a small text classifier in Colab and exported the vocabulary, IDF values and model weights as JSON. A Python endpoint scores the message and explains the strongest word contributions.",
-  "impact": "On 1,032 held-out messages, the classifier caught 121 of 128 spam texts and flagged six legitimate messages.",
+  "impact": "Of 1,032 test messages, the live classifier scored 1,019 and withheld a score for 13. It caught 121 of 128 spam texts and flagged six legitimate messages.",
   "tags": [
     "Python",
     "scikit-learn",
@@ -302,7 +302,7 @@ export const projects: Project[] = [
     "dataset": "UCI SMS Spam Collection by Almeida and Hidalgo. After deduplication the dataset contained 5,159 messages.",
     "featureEngineering": [
       "Fit the vocabulary on training examples only.",
-      "Abstain if no terms are recognized."
+      "Require two known words and at least 30% vocabulary coverage before scoring."
     ],
     "algorithms": [
       "TF-IDF",
@@ -315,12 +315,12 @@ export const projects: Project[] = [
 {
   "id": "demand",
     liveUrl: "https://rahul-live-tools.vercel.app/demand/",
-    hostedScope: "Enter at least 14 consecutive daily counts. With 28 or more days, compare the three methods using your recent history.",
+    hostedScope: "Upload a dated CSV or enter consecutive counts. Download the daily backtest to inspect errors. With 28 days, the app selects a method and shows a range based on previous errors.",
   "title": "Day ahead",
   "category": "Demand forecasting",
   "shortDescription": "Estimate tomorrow’s demand and compare three methods against your recent counts.",
   "fullDescription": "Enter consecutive daily counts to compare a learned forecast with yesterday and the same weekday last week. With 28 days of data, the tool selects the method with the smallest recent error.",
-  "impact": "On 147 held-out bike rental days, the learned blend reduced average absolute error from 878 to 807 rentals compared with repeating the previous day.",
+  "impact": "Across 147 test days, average absolute error was 878 rentals for repeating yesterday, 807 for the learned blend and 800 for the live selection rule. The historical range covered 107 days.",
   "tags": [
     "Python",
     "Ridge regression",
@@ -380,7 +380,7 @@ export const projects: Project[] = [
 {
   "id": "jobs",
     liveUrl: "https://rahul-live-tools.vercel.app/jobs/",
-    hostedScope: "Save applications in a browser-specific Supabase queue. No Gmail connection or automated applications.",
+    hostedScope: "See which phrases match each skill, including common aliases. Save applications in a private queue and transfer them with a backup. The app does not access Gmail or submit applications.",
   "title": "Jobfind",
   "category": "Job search",
   "shortDescription": "Check which skills appear in a job description and track the application in a private queue.",
@@ -408,10 +408,10 @@ export const projects: Project[] = [
       "Skills and job description"
     ],
     "processing": [
-      "Extract exact phrases"
+      "Identify phrases and common aliases"
     ],
     "model": [
-      "Word-boundary matching"
+      "Phrase and alias matching"
     ],
     "decision": [
       "Review skill coverage"
@@ -423,8 +423,8 @@ export const projects: Project[] = [
   "details": {
     "dataset": "The user supplies the job descriptions and skill list. Only manually saved application details persist.",
     "featureEngineering": [
-      "Normalize repeated skill terms.",
-      "Separate mentioned skills from missing phrases."
+      "Count a skill and its aliases only once.",
+      "Show the matched wording alongside requested skills."
     ],
     "algorithms": [
       "Phrase matching",
