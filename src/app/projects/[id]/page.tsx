@@ -53,6 +53,11 @@ export default async function ProjectDetails({ params }: ProjectPageProps) {
             {project.liveUrl ? 'Open app ↗' : 'Try live demo ↗'}
           </a>
           <Preview inline id={project.id} title={project.title} url={project.githubUrl} />
+          {project.liveUrl && project.hasApiDocs && (
+            <a href={project.liveUrl + '/docs'} className="text-link">
+              API docs <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          )}
           <a href={project.githubUrl} className="text-link">
             View source code <ArrowUpRight size={17} aria-hidden="true" />
           </a>

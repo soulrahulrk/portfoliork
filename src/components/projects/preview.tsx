@@ -128,7 +128,7 @@ export function Preview({
   const list: Slide[] = live ? [
     { image: 'live-' + id, caption: title + ' · Live workflow with example input' },
   ] : [
-    { image: 'demo-' + id, caption: title + ' · Interactive browser demo' },
+    { image: 'demo-' + id, caption: title + ' · Interface preview' },
     ...originals,
   ];
   const current = list[index];

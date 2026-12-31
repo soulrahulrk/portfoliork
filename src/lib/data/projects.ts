@@ -14,6 +14,7 @@ export interface Project {
   metrics: { label: string; value: string }[];
   githubUrl: string;
   liveUrl?: string;
+  hasApiDocs?: boolean;
   hostedScope?: string;
   preview: ProjectPreview;
   architecture: {
@@ -149,24 +150,26 @@ export const projects: Project[] = [
     id: "recommendation-engine",
     title: "SHL Assessment Recommender",
     category: "Information retrieval",
-    shortDescription: "Uses semantic search and an LLM to rank assessments for a job description.",
-    fullDescription: "A recommendation prototype that accepts a job description or natural-language query, retrieves likely matches from the SHL catalog, and re-ranks them with an LLM. Results are available through FastAPI and Streamlit.",
-    impact: "Documents the retrieval pipeline and evaluates top-ten recommendations with Mean Recall@10.",
-    tags: ["Python", "FastAPI", "Streamlit", "sentence-transformers"],
-    metrics: [{ label: "Catalog entries", value: "377" }, { label: "Mean Recall@10 reported", value: "22.11%" }],
+    shortDescription: "Ranks assessments for a job description, with filters for time and test type.",
+    fullDescription: "Paste a role description or skills to find assessments in a 377-test SHL catalog. The live API ranks matches by skill, phrase and role. The repository also offers optional semantic search and LLM reranking.",
+    impact: "Surfaces tests covering different requested skills within a time limit per assessment.",
+    tags: ["Python", "FastAPI", "React", "Streamlit", "sentence-transformers"],
+    metrics: [{ label: "Catalog entries", value: "377" }, { label: "Maximum shortlist", value: "10" }],
+    liveUrl: "https://shl-finder-rk.vercel.app",
+    hasApiDocs: true,
     githubUrl: "https://github.com/soulrahulrk/shl-recommendation-engine-Description-SHL-Assessment-Recommendation-Engine",
-    preview: { kind: "flow", steps: ["Job description", "Semantic search", "LLM re-ranking"] },
+    preview: { kind: "flow", steps: ["Job description", "Match skills", "Rank tests"] },
     architecture: {
       inputs: ["Job description", "Assessment catalog"],
-      processing: ["Encode the query", "Retrieve similar assessments"],
-      model: ["MiniLM embeddings", "LLM re-ranking"],
-      decision: ["Rank candidates"],
+      processing: ["Identify skills and related terms", "Apply time and type filters"],
+      model: ["Weighted title, phrase and description matches"],
+      decision: ["Rank tests for coverage of requested skills"],
       output: ["Assessment names", "Catalog links"],
     },
     details: {
-      dataset: "377 Individual Test Solutions from the SHL catalog and a labeled benchmark for evaluation.",
-      featureEngineering: ["Embeds assessment text and job queries in the same vector space.", "Passes retrieved candidates to the re-ranker."],
-      algorithms: ["Semantic retrieval", "LLM re-ranking", "Mean Recall@10"],
+      dataset: "377 individual test solutions from a December 2025 SHL catalog snapshot.",
+      featureEngineering: ["Normalizes skill names and aliases.", "Uses the upper end of each duration range when filtering."],
+      algorithms: ["Term weighting", "Phrase matching", "Skill coverage"],
       challenges: "Role descriptions vary in length and specificity, and can require a mix of technical and behavioral assessments.",
       futureImprovements: "Compare retrieval and re-ranking variants on a larger labeled query set.",
     },
@@ -229,11 +232,13 @@ export const projects: Project[] = [
     id: "voyage-estimation",
     title: "AI Voyage Estimation & Decision System",
     category: "Decision support",
-    shortDescription: "Estimates maritime voyage costs, profitability, and risk using configurable rules.",
-    fullDescription: "A FastAPI project that turns route inputs, fuel costs, and port fees into voyage economics and risk categories. It documents how estimates are calculated and supports manual inputs when a tool fails.",
+    shortDescription: "Compare fuel costs, port fees and freight income across illustrative routes.",
+    fullDescription: "Select one of 18 example routes or supply a distance. The FastAPI service calculates fuel use, net profit and return on cost. It explains which expenses influence the result. Distances are illustrative and for cost comparisons only.",
     impact: "Makes the reasons behind a voyage recommendation visible and provides a path for manual review.",
-    tags: ["Python", "FastAPI", "MCP-style orchestration"],
-    metrics: [],
+    tags: ["Python", "FastAPI", "React", "D3"],
+    metrics: [{ label: "Reversible routes", value: "18" }],
+    liveUrl: "https://voyage-planner-rk.vercel.app",
+    hasApiDocs: true,
     githubUrl: "https://github.com/soulrahulrk/AI-Voyage-Estimation-Decision-System",
     preview: { kind: "flow", steps: ["Distance", "Fuel cost", "Profit and risk"] },
     architecture: {
