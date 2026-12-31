@@ -24,7 +24,7 @@ export default function Home() {
           stagger={0.09}
           className="cards"
         >
-          {['radar', 'recommendation-engine', 'qwen3-fine-tuning'].map((id) => (
+          {['recommendation-engine', 'voyage-estimation', 'radar'].map((id) => (
             <ProjectCard key={id} project={projects.find((p) => p.id === id)!} />
           ))}
         </AnimatedContent>

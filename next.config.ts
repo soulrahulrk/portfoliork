@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   async redirects() {
     return projects.flatMap(({ id, liveUrl }) => {
-      if (!liveUrl || !['recommendation-engine', 'voyage-estimation'].includes(id)) return [];
+      if (!liveUrl) return [];
       return [{ source: '/demos/' + id + '.html', destination: liveUrl, permanent: false }];
     });
   },

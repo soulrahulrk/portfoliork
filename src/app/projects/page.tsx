@@ -8,12 +8,23 @@ export default function Projects() {
       <header className="page-heading">
         <h1>Projects</h1>
         <p>
-          Open an app to use your own data or try a browser demo with examples. Each case study explains what runs online and what the original project covers.
+          Explore seven live apps and three browser demos. Open a case study for model results,
+          limitations and source code.
         </p>
       </header>
       <Explorer
         cards={projects.map((project) => ({
           id: project.id,
+          search: [
+            project.title,
+            project.category,
+            project.shortDescription,
+            ...project.tags,
+            ...project.architecture.model,
+          ]
+            .join(' ')
+            .toLowerCase(),
+          live: Boolean(project.liveUrl),
           node: <ProjectCard project={project} />,
         }))}
       />

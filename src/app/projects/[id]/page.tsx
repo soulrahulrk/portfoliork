@@ -41,6 +41,7 @@ export default async function ProjectDetails({ params }: ProjectPageProps) {
         <p className="site-kicker">{project.category}</p>
         <h1>{project.title}</h1>
         <p>{project.fullDescription}</p>
+        {project.demoScope && <p><strong>Browser demo</strong> · {project.demoScope}</p>}
         {project.hostedScope && <p><strong>Live app</strong> · {project.hostedScope}{' '}
           <a className="text-link" href="https://github.com/soulrahulrk/rahul-live-tools">Backend and tests ↗</a></p>}
         <ul className="tech-list">

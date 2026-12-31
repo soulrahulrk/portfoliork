@@ -125,12 +125,20 @@ export function Preview({
   const originals = slides[id];
   const live = ['radar', 'jobs'].includes(id);
   if (!originals && !live) return null;
-  const list: Slide[] = live ? [
-    { image: 'live-' + id, caption: title + ' · Live workflow with example input' },
-  ] : [
-    { image: 'demo-' + id, caption: title + ' · Interface preview' },
-    ...originals,
-  ];
+  const hostedTool = ['deskly', 'ai-csv-importer', 'ipl-prediction'].includes(id);
+  const list: Slide[] = live
+    ? [{ image: 'live-' + id, caption: title + ' · Live workflow with example input' }]
+    : [
+        {
+          image: 'demo-' + id,
+          caption:
+            title +
+            (hostedTool || id === 'recommendation-engine' || id === 'voyage-estimation'
+              ? ' · Live app'
+              : ' · Browser demo'),
+        },
+        ...originals,
+      ];
   const current = list[index];
   function step(delta: number) {
     setIndex((n) => (n + delta + list.length) % list.length);
@@ -140,7 +148,10 @@ export function Preview({
     'placement-llm': '/blob/HEAD/jobs.json',
     'jack-rag-assistant': '#readme',
   }[id];
-  const source = live ? "https://github.com/soulrahulrk/rahul-live-tools" : url + (index === 0 ? '/tree/main/browser-demo' : (originalPath ?? ''));
+  const source =
+    live || (hostedTool && index === 0)
+      ? 'https://github.com/soulrahulrk/rahul-live-tools'
+      : url + (index === 0 ? '/tree/main/browser-demo' : (originalPath ?? ''));
   return (
     <Dialog.Root
       onOpenChange={(open) => {
